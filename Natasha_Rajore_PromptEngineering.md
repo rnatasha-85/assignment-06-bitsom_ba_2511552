@@ -153,7 +153,188 @@ Which temperature worked best for your chosen task and why?
 
 ## Part 3: Strategic Prompting Techniques
 ### 3.1 Chain-of-Thought Prompting
+Problem Selected: Option C (Planning Task)
+
+Problem:
+You have a meeting at 2 PM that requires 1 hour of prep time, a 30-minute commute, and you need to eat lunch (30 mins) beforehand. You also have a 45-minute call scheduled at 11 AM. What time should you start preparing to make everything work?
+
+### Without Chain-of-Thought
+Prompt:\
+You have a meeting at 2 PM that requires 1 hour of prep time, a 30-minute commute, and you need to eat lunch (30 mins) beforehand. You also have a 45-minute call scheduled at 11 AM. What time should you start preparing to make everything work? Give only the final answer.
+
+LLM Output:\
+12:00 PM
+
+### With Chain-of-Thought
+Prompt:\
+You have a meeting at 2 PM that requires 1 hour of prep time, a 30-minute commute, and you need to eat lunch (30 mins) beforehand. You also have a 45-minute call scheduled at 11 AM. Let's solve this step by step.
+
+LLM Output:\
+Let's break this down step-by-step by mapping out your tasks and working backward from your 2:00 PM meeting to see exactly how your schedule shakes out.
+
+### Step 1: Identify the Fixed Constraints
+
+You have two hard stops on your calendar that cannot move:
+
+* **11:00 AM – 11:45 AM:** Scheduled Call (45 minutes)
+* **2:00 PM:** The Big Meeting
+
+---
+
+### Step 2: Calculate Total Time Needed Before the Meeting
+
+To make it to your 2:00 PM meeting prepared and fed, you need a total block of **2 hours and 30 minutes** of free time right before it.
+
+Here is how that breaks down:
+
+* **Commute:** 30 minutes
+* **Prep Time:** 1 hour (60 minutes)
+* **Lunch:** 30 minutes
+
+---
+
+### Step 3: Work Backward from 2:00 PM
+
+To figure out when this block must start, we subtract 2.5 hours from 2:00 PM:
+
+* **2:00 PM** (Meeting starts)
+* Minus 30-minute commute $\rightarrow$ You must leave by **1:30 PM**.
+* Minus 1 hour of prep $\rightarrow$ You must start prepping by **12:30 PM**.
+* Minus 30 minutes for lunch $\rightarrow$ You must start eating by **12:00 PM**.
+
+So, your afternoon block must run uninterrupted from **12:00 PM to 2:00 PM**.
+
+---
+
+### Step 4: Map the Final Schedule
+
+Now, let's look at how this fits with your 11:00 AM call.
+
+| Time Slot | Activity | Duration | Status |
+| --- | --- | --- | --- |
+| **11:00 AM – 11:45 AM** | **Scheduled Call** | 45 mins | Fixed |
+| *11:45 AM – 12:00 PM* | *Buffer / Free Time* | *15 mins* | *Open* |
+| **12:00 PM – 12:30 PM** | **Lunch** | 30 mins | Flexible order |
+| **12:30 PM – 1:30 PM** | **Prep Time** | 60 mins | Flexible order |
+| **1:30 PM – 2:00 PM** | **Commute** | 30 mins | Fixed order |
+| **2:00 PM** | **Meeting Begins** | — | Fixed |
+
+### The Verdict
+
+The schedule fits perfectly! You even get a **15-minute breather** between your 11:00 AM call ending and your lunch break starting at noon.
+
+*(Note: If you prefer, you could also swap lunch and prep time—prepping from 12:00 PM to 1:00 PM and eating from 1:00 PM to 1:30 PM—as long as that entire 12:00 PM to 1:30 PM window stays dedicated to those two tasks!)*
+
+### Comparison
+The Without Chain-of-Thought output gave a direct answer (12:00 PM) without showing how it was calculated. In contrast, the Chain-of-Thought output explained each step, including the time required for lunch, preparation, and commuting, making the reasoning transparent and easy to follow. Chain-of-Thought is useful for complex reasoning tasks because it helps the model systematically process multiple constraints and arrive at a logical solution. A limitation is that it increases the response length and may take more time to generate compared to a concise answer.
+
 ### 3.2 Few-Shot Prompting
+### Step 1: Zero-Shot Attempt
+
+Prompt:\
+Classify the sentiment of the following customer review as Positive, Negative, or Neutral. 
+ 
+ 1)  "The product arrived damaged and customer service was unhelpful."
+
+  2) "Works as expected, nothing special but does the job."
+
+  3) "Absolutely  love this! Best purchase I've made all year!"
+
+  4) "The quality is okay but slightly overpriced for what you get."
+
+ 5)  "Terrible experience, would not recommend to anyone."
+
+ LLM Output:\
+ Here is the sentiment classification for each customer review:
+
+1. **"The product arrived damaged and customer service was unhelpful."**
+
+* **Sentiment:** Negative
+
+2. **"Works as expected, nothing special but does the job."**
+
+* **Sentiment:** Neutral
+
+3. **"Absolutely love this! Best purchase I've made all year!"**
+
+* **Sentiment:** Positive
+
+4. **"The quality is okay but slightly overpriced for what you get."**
+
+* **Sentiment:** Neutral (or Mixed/Mildly Negative)
+
+5. **"Terrible experience, would not recommend to anyone."**
+
+* **Sentiment:** Negative
+
+### Step 2: Few-Shot Attempt
+Prompt:\
+Classify the sentiment of each customer review as Positive, Negative, or Neutral.
+Examples:
+Review: "This product exceeded my expectations!"
+Sentiment: Positive
+Review: "Completely broke after one week of use."
+Sentiment: Negative
+Review: "It's fine, does what it says on the box."
+Sentiment: Neutral
+Review: "Excellent quality and great value for money."
+Sentiment: Positive
+Review: "The item arrived late and was defective."
+Sentiment: Negative
+Now classify the following review: 1) "The product arrived damaged and customer service was unhelpful."
+
+2) "Works as expected, nothing special but does the job."
+
+3) "Absolutely love this! Best purchase I've made all year!"
+
+4) "The quality is okay but slightly overpriced for what you get."
+
+5) "Terrible experience, would not recommend to anyone."
+
+LLM Output:\
+Here is the sentiment classification for the reviews based on your examples:
+
+1. **"The product arrived damaged and customer service was unhelpful."**
+
+* **Sentiment:** Negative
+
+2. **"Works as expected, nothing special but does the job."**
+
+* **Sentiment:** Neutral
+
+3. **"Absolutely love this! Best purchase I've made all year!"**
+
+* **Sentiment:** Positive
+
+4. **"The quality is okay but slightly overpriced for what you get."**
+
+* **Sentiment:** Neutral
+
+5. **"Terrible experience, would not recommend to anyone."**
+
+* **Sentiment:** Negative
+
+### Step 3: Analysis
+
+Comparison Table:
+| Review #	| Zero-Shot Result	| Few-Shot Result |	Correct Label |	Improved? |
+| --------- | ----------------- | --------------- | ------------- | --------- |
+|1 |	Negative	| Negative |	Negative |	No |
+|2 |	Neutral |	Neutral |	Neutral	| No |
+|3 |	Positive |	Positive | Positive |	No |
+|4 | Neutral (or Mixed/Mildly Negative) |	Neutral |	Neutral |	Yes |
+|5 | Negative |	Negative	| Negative |	No |
+
+Analysis:
+- Both Zero-Shot and Few-Shot prompting correctly classified most of the reviews.
+- Review #4 showed a slight improvement because the Zero-Shot output was somewhat uncertain ("Neutral or Mixed/Mildly Negative"), while the Few-Shot output confidently classified it as Neutral.
+- The examples in the Few-Shot prompt helped the model better understand the boundaries between Positive, Negative, and Neutral sentiments.
+- Few-Shot prompting generally produces more consistent and reliable classifications, especially for reviews with mixed opinions or ambiguous wording.
+- In this task, the overall accuracy remained the same, but the Few-Shot approach improved confidence and consistency in the classification.
+
+Few-Shot prompting Usefulness:
+- Few-shot prompting is useful when a task needs clear guidance or examples. The examples help the model understand what kind of output is expected.
+- It is especially helpful for tasks like classification, labeling, and formatting responses accurately.
 
 ## Part 4: Responsible AI & Limitations
 ### 4.1 Testing for Hallucinations
